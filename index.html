@@ -202,6 +202,48 @@
       .id-line .button { justify-self: start; }
       .lower { grid-template-columns: minmax(0, 1fr); padding-bottom: 2.75rem; }
     }
+
+    .tokenomics {
+      margin-top: 1.25rem; background: var(--panel); border: 1px solid var(--rule);
+      border-radius: var(--radius); padding: clamp(1.25rem, 4vw, 2.5rem);
+    }
+    .bar {
+      display: flex; height: 2.4rem; margin-top: 1.4rem; overflow: hidden;
+      border-radius: .6rem; border: 1px solid var(--rule);
+    }
+    .seg {
+      display: flex; align-items: center; justify-content: center;
+      font: 700 .85rem/1 var(--mono); color: var(--ink);
+    }
+    .seg-pool { background: var(--lime); }
+    .seg-treasury { background: var(--lavender); }
+    .seg-team { background: #f5c86b; }
+    .seg-pool + .seg, .seg-treasury + .seg { border-left: 2px solid var(--panel); }
+    .tok-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem; margin-top: 1.4rem;
+    }
+    .tok { padding: 1.1rem 1.2rem; border: 1px solid var(--rule); border-radius: .9rem; background: var(--ink); }
+    .tok h3 { font-size: 1.1rem; display: flex; align-items: center; gap: .5rem; }
+    .tok p { color: var(--muted); margin-top: .5rem; }
+    .tok strong { color: var(--text); }
+    .tok-amt { color: var(--text) !important; font-weight: 700; }
+    .dot { width: .75rem; height: .75rem; border-radius: 50%; display: inline-block; flex: none; }
+    .burn {
+      margin-top: 1.25rem; padding: 1.1rem 1.2rem; border-radius: .9rem;
+      border: 1px solid #586133; background: #22281a;
+    }
+    .burn p { margin-top: .5rem; color: var(--muted); }
+    .burn strong { color: var(--lime); }
+    .wallets {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.25rem;
+    }
+    .wallets dd { overflow-wrap: anywhere; color: var(--lavender); }
+    .lower-single { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 39rem) {
+      .tok-grid, .wallets { grid-template-columns: minmax(0, 1fr); }
+      .seg { font-size: .7rem; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
     }
@@ -217,7 +259,7 @@
       </a>
       <nav aria-label="Main navigation">
         <a href="#contract">Contract</a>
-        <a href="#supply">Supply</a>
+        <a href="#supply">Tokenomics</a>
         <a href="#project">Project info</a>
       </nav>
     </div>
@@ -263,13 +305,46 @@
       <p class="contract-note">The contract minted the full supply at deployment and supports standard token transfers and approvals.</p>
     </section>
 
-    <div class="lower">
-      <section class="card" id="supply" aria-labelledby="supply-title">
-        <h3 id="supply-title">Token distribution</h3>
-        <p>The planned founder allocation is <strong>15,000,000 SNKO (15%)</strong>. Allocation of the remaining 85,000,000 SNKO is pending.</p>
-        <p>The deploying wallet held all <strong>100,000,000 SNKO</strong> at the time of the on-chain snapshot.</p>
-        <a class="text-link" href="https://bscscan.com/block/137883852">BNB Smart Chain block 137,883,852</a>
-      </section>
+    <section class="tokenomics" id="supply" aria-labelledby="supply-title">
+      <div class="section-head">
+        <h2 id="supply-title">Tokenomics</h2>
+        <span class="state">Fixed supply · 100,000,000 SNKO</span>
+      </div>
+      <div class="bar" role="img" aria-label="Liquidity 70%, Treasury 15%, Team 15%">
+        <span class="seg seg-pool" style="width:70%">70%</span>
+        <span class="seg seg-treasury" style="width:15%">15%</span>
+        <span class="seg seg-team" style="width:15%">15%</span>
+      </div>
+      <div class="tok-grid">
+        <article class="tok">
+          <h3><i class="dot seg-pool"></i>Liquidity pool · 70%</h3>
+          <p class="tok-amt mono">70,000,000 SNKO</p>
+          <p>Paired with BNB on PancakeSwap at launch (13 December 2026). LP tokens will be held in the deployer wallet.</p>
+        </article>
+        <article class="tok">
+          <h3><i class="dot seg-treasury"></i>Treasury · 15%</h3>
+          <p class="tok-amt mono">15,000,000 SNKO</p>
+          <p>For listings, marketing and partnerships. Locked at launch, then released monthly over 12 months after a 3-month wait. <a class="text-link" href="https://www.pinksale.finance/pinklock/bsc/record/2124446">View lock</a></p>
+        </article>
+        <article class="tok">
+          <h3><i class="dot seg-team"></i>Team · 15%</h3>
+          <p class="tok-amt mono">15,000,000 SNKO</p>
+          <p><strong>3%</strong> unlocked at launch. <strong>12%</strong> locked in two locks: <a class="text-link" href="https://www.pinksale.finance/pinklock/bsc/record/2124447">9M burn lock</a> · <a class="text-link" href="https://www.pinksale.finance/pinklock/bsc/record/2124444">3M vesting lock</a></p>
+        </article>
+      </div>
+      <div class="burn">
+        <h3>Team burn commitment</h3>
+        <p><strong>9,000,000 SNKO</strong>, 75% of the locked team tokens, are locked until <strong>13 June 2027</strong> (6 months after launch) and will be burned to <span class="mono">0x…dEaD</span> when the lock ends (<a class="text-link" href="https://www.pinksale.finance/pinklock/bsc/record/2124447">view burn lock</a>). The remaining 3,000,000 locked team SNKO vest monthly over 12 months after a 3-month wait.</p>
+        <p class="muted">After the burn: total supply 91,000,000 SNKO · team share 6% of the original supply.</p>
+      </div>
+      <dl class="wallets">
+        <div><dt>Team wallet</dt><dd class="mono">0x616Ab7765ea4E95d99727eabd41b042dF829dA93</dd></div>
+        <div><dt>Treasury wallet</dt><dd class="mono">0xAC91A322F4e8Bd135B43F1646b8931A5aF61Bc1F</dd></div>
+        <div><dt>Deployer wallet (holds LP tokens)</dt><dd class="mono">0xabe1cff990d869885b8d6ccac5e7c48342b21ecf</dd></div>
+      </dl>
+    </section>
+
+    <div class="lower lower-single">
       <section class="card" id="project" aria-labelledby="project-title">
         <h3 id="project-title">Project info</h3>
         <!--PROJECT_CONTACT-->
